@@ -47,7 +47,7 @@ export default function Reading({ nav }: { nav: Nav }) {
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" data-k="読">
         <h1>Lectura</h1>
       </header>
       <main className="main">

@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client";
 import { registerSW } from "virtual:pwa-register";
 import App from "./App";
 import { StudyProvider } from "./data";
+import "@fontsource/zen-maru-gothic/latin-500.css";
+import "@fontsource/zen-maru-gothic/latin-700.css";
+import "@fontsource/zen-maru-gothic/latin-900.css";
 import "./styles.css";
 
 // Auto-update: when a new version is pushed, the service worker swaps it in.

@@ -35,7 +35,7 @@ export default function Progress() {
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" data-k="進">
         <h1>Progreso</h1>
       </header>
       <main className="main">

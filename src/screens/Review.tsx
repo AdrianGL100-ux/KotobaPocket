@@ -1,3 +1,4 @@
+import Hanko from "../components/Hanko";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useStudy } from "../data";
 import { db, emitChange } from "../lib/db";
@@ -104,6 +105,11 @@ export default function Review({ onDone, onClose }: { onDone: () => void; onClos
     return (
       <main className="main">
         <Empty big={done > 0 ? "お疲れ様！" : "完了"}>
+          {done > 0 && (
+            <div className="done-stamp">
+              <Hanko size={96} animate label="Sesión sellada" />
+            </div>
+          )}
           <p>{done > 0 ? `Sesión terminada: ${done} repasos.` : "No hay repasos pendientes."}</p>
           {later && (
             <p className="small">

@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { useStudy } from "../data";
 import type { Nav } from "../nav";
 import { dueCards, nextNew } from "../lib/srs";
-import { madridDate, streak } from "../lib/dates";
+import { addDays, esWeekdayLetter, jpDate, madridDate, streak } from "../lib/dates";
 import { db } from "../lib/db";
 import type { VideoMeta } from "../lib/types";
 import { ProgressBar } from "../ui";
 import SyncBadge from "../components/SyncBadge";
+import Hanko, { useAppearance } from "../components/Hanko";
 
 export default function Today({ nav }: { nav: Nav }) {
   const { cards, syllabus, days, settings } = useStudy();
@@ -36,35 +37,98 @@ export default function Today({ nav }: { nav: Nav }) {
   const nightMin = slotMin(20, 24);
   const hour = new Date().getHours();
   const greeting = hour < 6 ? "こんばんは" : hour < 12 ? "おはよう" : hour < 19 ? "こんにちは" : "こんばんは";
+  const look = useAppearance();
+  const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
+  const morningDone = morningMin >= 20;
+  const nightDone = nightMin >= 20;
+  const fresh = (slot: string, done: boolean) => {
+    if (!done) return false;
+    const k = `kp-stamped-${today}-${slot}`;
+    if (localStorage.getItem(k)) return false;
+    localStorage.setItem(k, "1");
+    return true;
+  };
+  const [animMorning] = useState(() => fresh("m", morningDone));
+  const [animNight] = useState(() => fresh("n", nightDone));
+  const R = 48;
+  const C = 2 * Math.PI * R;
 
   return (
     <>
-      <header className="topbar">
-        <h1>
-          <span className="jp">{greeting}</span>
-          <small>KotobaPocket</small>
-        </h1>
-        <SyncBadge />
-        <button className="iconbtn" aria-label="Ajustes" onClick={() => nav.open({ kind: "settings" })}>
-          ⚙
-        </button>
+      <header className="today-head">
+        <span className="date-v" aria-label={today}>{jpDate(today)}</span>
+        <div className="hello">
+          <span className="jp">
+            {greeting}
+            {look.name ? `、${look.name}` : ""}
+          </span>
+          <div className="sub">
+            {due + newAvail > 0
+              ? `Hoy tienes ${due} repasos y ${newAvail} palabras nuevas.`
+              : "Tarjetas al día. Toca inmersión."}
+          </div>
+        </div>
+        <div className="actions">
+          <SyncBadge />
+          <button className="iconbtn" aria-label="Ajustes" onClick={() => nav.open({ kind: "settings" })}>
+            ⚙
+          </button>
+        </div>
       </header>
       <main className="main">
         <section className="card hero">
-          <div className="ring" style={{ ["--p" as string]: pct }}>
-            <div>
-              <b>{minutes}</b>de {goal} min
+          <div className="ring-wrap">
+            <svg className="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+              <circle className="track" cx="56" cy="56" r={R} fill="none" strokeWidth="10" />
+              <circle
+                className="val"
+                cx="56"
+                cy="56"
+                r={R}
+                fill="none"
+                strokeWidth="10"
+                strokeLinecap="round"
+                strokeDasharray={C}
+                strokeDashoffset={C * (1 - pct / 100)}
+                transform="rotate(-90 56 56)"
+              />
+            </svg>
+            <div className="lab">
+              <div>
+                <b>{minutes}</b>de {goal} min
+              </div>
             </div>
           </div>
-          <div className="stack" style={{ flex: 1 }}>
-            <div className="row">
-              <span style={{ fontSize: 22 }}>🔥</span>
-              <b style={{ fontSize: 20 }}>{st}</b>
-              <span className="muted">{st === 1 ? "día seguido" : "días seguidos"}</span>
+          <div>
+            <div className="streak">
+              <span className="n">{st}</span>
+              <span className="k">日</span>
+              <span className="muted small">{st === 1 ? "día seguido" : "días seguidos"}</span>
             </div>
-            <div className="sessions">
-              <span className={`chip ${morningMin >= 20 ? "good" : ""}`}>{morningMin >= 20 ? "✓" : `${morningMin}/20`} Mañana</span>
-              <span className={`chip ${nightMin >= 20 ? "good" : ""}`}>{nightMin >= 20 ? "✓" : `${nightMin}/20`} Noche</span>
+            <div className="week">
+              {week.map((w) => (
+                <span key={w} className={`d ${studied.has(w) ? "on" : ""} ${w === today ? "today" : ""}`}>
+                  <i />
+                  {esWeekdayLetter(w)}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="slots">
+          <div className={`card slot ${morningDone ? "done" : ""}`}>
+            <Hanko text="朝" stamped={morningDone} size={50} animate={animMorning} label={morningDone ? "Sesión de mañana hecha" : undefined} />
+            <div>
+              <div className="t">Mañana</div>
+              <div className="m">{morningDone ? "Sellada" : `${morningMin} de 20 min`}</div>
+            </div>
+          </div>
+          <div className={`card slot ${nightDone ? "done" : ""}`}>
+            <Hanko text="夜" stamped={nightDone} size={50} animate={animNight} label={nightDone ? "Sesión de noche hecha" : undefined} />
+            <div>
+              <div className="t">Noche</div>
+              <div className="m">{nightDone ? "Sellada" : `${nightMin} de 20 min`}</div>
             </div>
           </div>
         </section>
@@ -87,11 +151,6 @@ export default function Today({ nav }: { nav: Nav }) {
           >
             {due === 0 && newAvail === 0 ? "Todo hecho por hoy ✓" : "Empezar sesión"}
           </button>
-          {due === 0 && newAvail === 0 && (
-            <p className="muted small center" style={{ marginBottom: 0 }}>
-              Ahora toca inmersión: una escena o una lectura.
-            </p>
-          )}
         </section>
 
         <section className="card">
@@ -109,14 +168,15 @@ export default function Today({ nav }: { nav: Nav }) {
         </section>
 
         <section className="grid2">
-          <button className="card btn" style={{ flexDirection: "column", height: 110 }} onClick={() => (lastVideo ? nav.open({ kind: "player", id: lastVideo.id }) : nav.go("scenes"))}>
-            <span className="jp" style={{ fontSize: 28 }}>映</span>
-            <span className="small">{lastVideo ? "Seguir escena" : "Añadir episodio"}</span>
-            {lastVideo && <span className="muted small" style={{ maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{lastVideo.name}</span>}
+          <button className="card btn jump" onClick={() => (lastVideo ? nav.open({ kind: "player", id: lastVideo.id }) : nav.go("scenes"))}>
+            <span className="k">映</span>
+            <span className="t">{lastVideo ? "Seguir escena" : "Añadir episodio"}</span>
+            {lastVideo && <span className="s">{lastVideo.name}</span>}
           </button>
-          <button className="card btn" style={{ flexDirection: "column", height: 110 }} onClick={() => nav.go("reading")}>
-            <span className="jp" style={{ fontSize: 28 }}>読</span>
-            <span className="small">Leer una historia</span>
+          <button className="card btn jump" onClick={() => nav.go("reading")}>
+            <span className="k">読</span>
+            <span className="t">Leer una historia</span>
+            <span className="s">20 historias graduadas</span>
           </button>
         </section>
       </main>

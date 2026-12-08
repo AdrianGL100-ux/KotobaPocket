@@ -6,6 +6,99 @@ import { hasJapaneseVoice, speak } from "../lib/media";
 import { prefetchOffline } from "../lib/content";
 import type { SyncConfig } from "../lib/types";
 import { ProgressBar, toast } from "../ui";
+import { THEMES, cleanHanko, saveAppearance, type JpFont, type JpScale } from "../lib/appearance";
+import Hanko, { useAppearance } from "../components/Hanko";
+
+function AppearanceCard() {
+  const a = useAppearance();
+  const [hanko, setHanko] = useState(a.hanko);
+  const [name, setName] = useState(a.name);
+  const fonts: { id: JpFont; label: string }[] = [
+    { id: "gothic", label: "ゴシック Gótica" },
+    { id: "mincho", label: "明朝 Mincho" },
+  ];
+  const scales: { id: JpScale; label: string }[] = [
+    { id: "s", label: "Pequeño" },
+    { id: "m", label: "Normal" },
+    { id: "l", label: "Grande" },
+  ];
+  return (
+    <section className="card">
+      <h3>Apariencia</h3>
+      <div className="themes" role="radiogroup" aria-label="Tema">
+        {THEMES.map((t) => (
+          <button
+            key={t.id}
+            data-theme={t.id}
+            role="radio"
+            aria-checked={a.theme === t.id}
+            className={`theme-opt ${a.theme === t.id ? "sel" : ""}`}
+            onClick={() => saveAppearance({ theme: t.id })}
+          >
+            <div className="pv">
+              <span className="k">{t.kanji}</span>
+              <span className="a" />
+              <span className="c" />
+            </div>
+            <div className="nm">
+              <b>{t.name}</b>
+              <span>{t.hint}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <label className="lbl">Letra japonesa</label>
+      <div className="seg">
+        {fonts.map((f) => (
+          <button key={f.id} className={`chip ${a.jpFont === f.id ? "on" : ""}`} onClick={() => saveAppearance({ jpFont: f.id })}>
+            <span className="jp">{f.label}</span>
+          </button>
+        ))}
+      </div>
+      <label className="lbl">Tamaño del japonés</label>
+      <div className="seg">
+        {scales.map((f) => (
+          <button key={f.id} className={`chip ${a.jpScale === f.id ? "on" : ""}`} onClick={() => saveAppearance({ jpScale: f.id })}>
+            {f.label}
+          </button>
+        ))}
+      </div>
+      <label className="lbl">Fondo con motivo japonés</label>
+      <div className="seg">
+        <button className={`chip ${a.pattern === "on" ? "on" : ""}`} onClick={() => saveAppearance({ pattern: "on" })}>Con motivo</button>
+        <button className={`chip ${a.pattern === "off" ? "on" : ""}`} onClick={() => saveAppearance({ pattern: "off" })}>Liso</button>
+      </div>
+
+      <label className="lbl">Tu nombre en el saludo (mejor en katakana)</label>
+      <input
+        className="field jp"
+        value={name}
+        maxLength={16}
+        placeholder="タロウ"
+        onChange={(e) => setName(e.target.value)}
+        onBlur={() => saveAppearance({ name: name.trim() })}
+      />
+      <label className="lbl">Tu sello (hasta 3 caracteres)</label>
+      <div className="hanko-edit">
+        <Hanko text={cleanHanko(hanko)} size={64} />
+        <input
+          className="field jp"
+          value={hanko}
+          maxLength={6}
+          placeholder="学"
+          onChange={(e) => setHanko(e.target.value)}
+          onBlur={() => {
+            const v = cleanHanko(hanko);
+            setHanko(v);
+            saveAppearance({ hanko: v });
+          }}
+        />
+      </div>
+      <p className="muted small" style={{ marginBottom: 0 }}>Se estampa al terminar cada sesión de repaso.</p>
+    </section>
+  );
+}
 
 export default function SettingsView({ onClose }: { onClose: () => void }) {
   const { settings } = useStudy();
@@ -32,11 +125,12 @@ export default function SettingsView({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" data-k="設">
         <button className="iconbtn" onClick={onClose} aria-label="Volver">←</button>
         <h1>Ajustes</h1>
       </header>
       <main className="main">
+        <AppearanceCard />
         <section className="card">
           <h3>Estudio</h3>
           <label className="lbl">Nuevos al día: {settings.newPerDay}</label>

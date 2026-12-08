@@ -47,7 +47,7 @@ export default function Scenes({ nav }: { nav: Nav }) {
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" data-k="映">
         <h1>Escenas</h1>
         <button className="btn sm primary" onClick={() => setAdding(true)}>＋ Episodio</button>
       </header>

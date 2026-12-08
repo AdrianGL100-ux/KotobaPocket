@@ -40,7 +40,7 @@ export default function Cards({ nav }: { nav: Nav }) {
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" data-k="札">
         <h1>Tarjetas</h1>
       </header>
       <main className="main">

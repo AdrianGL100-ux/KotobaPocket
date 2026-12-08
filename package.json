@@ -13,6 +13,7 @@
   },
   "license": "ISC",
   "dependencies": {
+    "@fontsource/zen-maru-gothic": "^5.3.2",
     "dexie": "^4.4.7",
     "kuromoji": "^0.1.2",
     "react": "^19.3.1",

@@ -18,6 +18,10 @@ App para aprender japonés desde el móvil, pensada para usarla fuera de casa y 
   - **% de comprensión** de cada episodio y **palabras clave** (las desconocidas que más se repiten).
 - **Lectura**: 20 historias graduadas en 4 niveles, con furigana, voz del móvil y traducción por frase. Tocas una palabra para guardarla. Te recomienda la historia que más entiendes sin que sea trivial (i+1).
 - **Progreso**: minutos de los últimos 14 días, tabla de hiragana y katakana, palabras, kanji y gramática.
+- **Apariencia** (Ajustes):
+  - 5 temas: 夜 Yoru (noche con neón), 和紙 Washi (papel y tinta), 抹茶 Matcha, 桜 Sakura y 漫画 Manga (blanco y negro con trama).
+  - Letra japonesa gótica o mincho, tres tamaños, y fondo con motivo japonés (seigaiha, shippō, pétalos o trama) o liso.
+  - Tu nombre en el saludo y tu propio **sello (hanko)**. Se estampa al terminar cada repaso, y los sellos 朝 y 夜 de Hoy se marcan al cumplir los 20 minutos de cada franja.
 
 Los vídeos, capturas y audios **se quedan en el móvil**: no se suben a ningún sitio.
 

@@ -3,7 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#14161f" />
+    <meta name="theme-color" content="#11142b" />
+    <script>
+      (function () {
+        var a = {};
+        try { a = JSON.parse(localStorage.getItem("kp-appearance") || "{}") || {}; } catch (e) {}
+        var bars = { yoru: "#11142b", washi: "#e9e2d2", matcha: "#141d17", sakura: "#fbeef2", manga: "#f4f3ee" };
+        var d = document.documentElement;
+        d.dataset.theme = bars[a.theme] ? a.theme : "yoru";
+        d.dataset.jpfont = a.jpFont || "gothic";
+        d.dataset.pattern = a.pattern || "on";
+        d.dataset.jpscale = a.jpScale || "m";
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", bars[d.dataset.theme]);
+      })();
+    </script>
     <meta name="description" content="Japonés en el móvil: escenas de anime, tarjetas y lectura." />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
