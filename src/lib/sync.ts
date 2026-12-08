@@ -28,7 +28,13 @@ async function rpc<T>(cfg: SyncConfig, fn: string, body: object): Promise<T> {
   const base = cfg.url.replace(/\/+$/, "");
   const res = await fetch(`${base}/rest/v1/rpc/${fn}`, {
     method: "POST",
-    headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}`, "Content-Type": "application/json" },
+    // New Supabase keys (sb_publishable_…) are not JWTs: they only go in apikey.
+    // Legacy anon keys (eyJ…) also go as Bearer.
+    headers: {
+      apikey: cfg.anonKey,
+      ...(cfg.anonKey.startsWith("sb_") ? {} : { Authorization: `Bearer ${cfg.anonKey}` }),
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(body),
   });
   if (!res.ok) {

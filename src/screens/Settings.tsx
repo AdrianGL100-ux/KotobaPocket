@@ -178,12 +178,12 @@ export default function SettingsView({ onClose }: { onClose: () => void }) {
           ) : (
             <>
               <p className="small muted">
-                Crea un proyecto gratis en supabase.com, ejecuta el SQL de <code>supabase/schema.sql</code> y pega aquí la URL y la clave «anon public» (Project Settings → API).
+                Crea un proyecto gratis en supabase.com, ejecuta el SQL de <code>supabase/schema.sql</code> y pega aquí la URL y la clave pública: «Publishable key» (sb_publishable_…) o la antigua «anon public» (Project Settings → API Keys).
               </p>
               <label className="lbl">URL del proyecto</label>
               <input className="field" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://xxxx.supabase.co" autoCapitalize="off" />
-              <label className="lbl">Clave anon public</label>
-              <input className="field" value={anon} onChange={(e) => setAnon(e.target.value)} placeholder="eyJ…" autoCapitalize="off" />
+              <label className="lbl">Clave pública (publishable o anon)</label>
+              <input className="field" value={anon} onChange={(e) => setAnon(e.target.value)} placeholder="sb_publishable_… o eyJ…" autoCapitalize="off" />
               <button
                 className="btn primary block"
                 style={{ marginTop: 10 }}
