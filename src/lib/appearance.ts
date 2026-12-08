@@ -5,12 +5,14 @@ export type ThemeId = "yoru" | "washi" | "matcha" | "sakura" | "manga";
 export type JpFont = "gothic" | "mincho";
 export type Pattern = "on" | "off";
 export type JpScale = "s" | "m" | "l";
+export type Motion = "full" | "soft" | "off";
 
 export interface Appearance {
   theme: ThemeId;
   jpFont: JpFont;
   pattern: Pattern;
   jpScale: JpScale;
+  motion: Motion;
   name: string;
   hanko: string;
 }
@@ -32,7 +34,7 @@ export const THEMES: ThemeInfo[] = [
 ];
 
 const KEY = "kp-appearance";
-export const DEFAULT_APPEARANCE: Appearance = { theme: "yoru", jpFont: "gothic", pattern: "on", jpScale: "m", name: "", hanko: "学" };
+export const DEFAULT_APPEARANCE: Appearance = { theme: "yoru", jpFont: "gothic", pattern: "on", jpScale: "m", motion: "full", name: "", hanko: "学" };
 
 export function getAppearance(): Appearance {
   try {
@@ -50,6 +52,7 @@ export function applyAppearance(a: Appearance = getAppearance()): void {
   el.dataset.jpfont = a.jpFont;
   el.dataset.pattern = a.pattern;
   el.dataset.jpscale = a.jpScale;
+  el.dataset.motion = a.motion;
   const bar = THEMES.find((t) => t.id === a.theme)?.bar ?? "#11142b";
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bar);
 }

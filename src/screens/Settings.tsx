@@ -64,6 +64,20 @@ function AppearanceCard() {
           </button>
         ))}
       </div>
+      <label className="lbl">Animaciones</label>
+      <div className="seg">
+        {(
+          [
+            ["full", "Completas"],
+            ["soft", "Suaves"],
+            ["off", "Ninguna"],
+          ] as const
+        ).map(([id, label]) => (
+          <button key={id} className={`chip ${a.motion === id ? "on" : ""}`} onClick={() => saveAppearance({ motion: id })}>
+            {label}
+          </button>
+        ))}
+      </div>
       <label className="lbl">Fondo con motivo japonés</label>
       <div className="seg">
         <button className={`chip ${a.pattern === "on" ? "on" : ""}`} onClick={() => saveAppearance({ pattern: "on" })}>Con motivo</button>

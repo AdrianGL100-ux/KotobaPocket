@@ -5,7 +5,7 @@ import { dueCards, nextNew } from "../lib/srs";
 import { addDays, esWeekdayLetter, jpDate, madridDate, streak } from "../lib/dates";
 import { db } from "../lib/db";
 import type { VideoMeta } from "../lib/types";
-import { ProgressBar } from "../ui";
+import { ProgressBar, Split } from "../ui";
 import SyncBadge from "../components/SyncBadge";
 import Hanko, { useAppearance } from "../components/Hanko";
 
@@ -59,8 +59,7 @@ export default function Today({ nav }: { nav: Nav }) {
         <span className="date-v" aria-label={today}>{jpDate(today)}</span>
         <div className="hello">
           <span className="jp">
-            {greeting}
-            {look.name ? `、${look.name}` : ""}
+            <Split text={`${greeting}${look.name ? `、${look.name}` : ""}`} />
           </span>
           <div className="sub">
             {due + newAvail > 0
@@ -95,13 +94,13 @@ export default function Today({ nav }: { nav: Nav }) {
             </svg>
             <div className="lab">
               <div>
-                <b>{minutes}</b>de {goal} min
+                <b data-count>{minutes}</b>de {goal} min
               </div>
             </div>
           </div>
           <div>
             <div className="streak">
-              <span className="n">{st}</span>
+              <span className="n" data-count>{st}</span>
               <span className="k">日</span>
               <span className="muted small">{st === 1 ? "día seguido" : "días seguidos"}</span>
             </div>
@@ -136,11 +135,11 @@ export default function Today({ nav }: { nav: Nav }) {
         <section className="card">
           <div className="grid2" style={{ marginBottom: 12 }}>
             <div className="stat">
-              <b>{due}</b>
+              <b data-count>{due}</b>
               <span>repasos pendientes</span>
             </div>
             <div className="stat">
-              <b>{newAvail}</b>
+              <b data-count>{newAvail}</b>
               <span>nuevos para hoy</span>
             </div>
           </div>

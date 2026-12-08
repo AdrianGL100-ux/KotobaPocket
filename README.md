@@ -34,6 +34,7 @@ App para aprender japonés desde el móvil, pensada para usarla fuera de casa y 
   - 5 temas: 夜 Yoru (noche con neón), 和紙 Washi (papel y tinta), 抹茶 Matcha, 桜 Sakura y 漫画 Manga (blanco y negro con trama).
   - Letra japonesa gótica o mincho, tres tamaños, y fondo con motivo japonés (seigaiha, shippō, pétalos o trama) o liso.
   - Tu nombre en el saludo y tu propio **sello (hanko)**. Se estampa al terminar cada repaso, y los sellos 朝 y 夜 de Hoy se marcan al cumplir los 20 minutos de cada franja.
+  - **Animaciones** (Completas, Suaves o Ninguna), con el estilo del portfolio y hechas con GSAP: telón de entrada con 言葉, pantallas que entran deslizándose, tarjetas que aparecen escalonadas al hacer scroll, títulos que suben letra a letra, contadores que suben desde cero, el anillo del día que se rellena y botones que rebotan al pulsarlos. Si el sistema tiene activado «reducir movimiento», se respeta siempre.
 
 Los vídeos, capturas y audios **se quedan en el móvil**: no se suben a ningún sitio.
 
@@ -108,5 +109,6 @@ Para regenerar el diccionario: descarga `JMdict_e.gz` de EDRDG en `vendor-data/`
 - Diccionario **JMdict** © Electronic Dictionary Research and Development Group, [CC BY-SA 4.0](https://www.edrdg.org/edrdg/licence.html). El fichero `public/data/dict.json` es una versión reducida y se distribuye con la misma licencia.
 - **kuromoji.js** (Apache-2.0) con el diccionario IPADIC.
 - Trazos de los kana de **KanjiVG** © Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). `public/data/strokes.json` se genera con `npm run strokes` desde los SVG de KanjiVG y se distribuye con la misma licencia.
+- **GSAP** (licencia estándar gratuita de GreenSock/Webflow).
 - **ts-fsrs** (MIT), **wanakana** (MIT), **Dexie** (Apache-2.0).
 - Ideas de la investigación de apps (Umi, jidoujisho, Migaku, jpdb, Mojio…): solo ideas, ningún código copiado.

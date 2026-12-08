@@ -30,7 +30,7 @@ export default function Seals({ onClose }: { onClose: () => void }) {
         <div className="seals">
           {states?.map((s) => (
             <div key={s.a.id} className={`seal ${s.done ? "got" : ""}`}>
-              <Hanko text={s.a.kanji} stamped={s.done} size={58} label={s.done ? `Sello ${s.a.title}` : undefined} />
+              <Hanko text={s.a.kanji} stamped={s.done} animate={s.done} size={58} label={s.done ? `Sello ${s.a.title}` : undefined} />
               <b>{s.a.title}</b>
               <span className="muted small">{s.a.desc}</span>
               {!s.done && (

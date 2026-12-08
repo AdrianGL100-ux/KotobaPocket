@@ -16,7 +16,11 @@ export function Toaster() {
     window.addEventListener("kp-toast", on);
     return () => window.removeEventListener("kp-toast", on);
   }, []);
-  return msg ? <div className="toast">{msg}</div> : null;
+  return msg ? (
+    <div className="toast" key={msg}>
+      {msg}
+    </div>
+  ) : null;
 }
 
 export function Sheet({ onClose, children }: { onClose: () => void; children: ReactNode }) {
@@ -39,10 +43,25 @@ export function ProgressBar({ value }: { value: number }) {
   );
 }
 
+/** Text that rises letter by letter when it appears (see lib/motion). */
+export function Split({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <span className={`split ${className}`} aria-label={text}>
+      {[...text].map((c, i) => (
+        <span key={i} className="char-mask" aria-hidden="true">
+          <span className="char">{c}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Empty({ big, children }: { big: string; children: ReactNode }) {
   return (
     <div className="empty">
-      <div className="big">{big}</div>
+      <div className="big">
+        <Split text={big} />
+      </div>
       {children}
     </div>
   );

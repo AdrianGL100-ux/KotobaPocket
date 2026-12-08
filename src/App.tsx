@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStudy } from "./data";
 import type { Nav, Overlay, Tab } from "./nav";
 import { Toaster, toast } from "./ui";
@@ -8,6 +8,8 @@ import { syncQuietly } from "./lib/sync";
 import { db } from "./lib/db";
 import { prefetchOffline } from "./lib/content";
 import { requestPersistence } from "./lib/videos";
+import { holdMotion, motionLevel, playIntro, startMotion } from "./lib/motion";
+import { getAppearance } from "./lib/appearance";
 import Today from "./screens/Today";
 import Session from "./screens/Session";
 import Scenes from "./screens/Scenes";
@@ -41,6 +43,30 @@ export default function App() {
   // history entry, so the Android back button closes the top one.
   const [stack, setStack] = useState<Exclude<Overlay, null>[]>([]);
   const overlay: Overlay = stack[stack.length - 1] ?? null;
+
+  // ---- Motion (lib/motion): watches the DOM and animates what appears ----
+  const appRef = useRef<HTMLDivElement>(null);
+  const prevDepth = useRef(0);
+  useEffect(() => {
+    prevDepth.current = stack.length;
+  }, [stack.length]);
+  const [intro, setIntro] = useState(() => motionLevel() === "full" && !sessionStorage.getItem("kp-intro"));
+  const endIntro = useCallback(() => {
+    sessionStorage.setItem("kp-intro", "1");
+    setIntro(false);
+  }, []);
+  const [motionKey, setMotionKey] = useState(0);
+  useEffect(() => {
+    const on = () => setMotionKey((k) => k + 1);
+    window.addEventListener("kp-appearance", on);
+    return () => window.removeEventListener("kp-appearance", on);
+  }, []);
+  const ready = data.ready;
+  useEffect(() => {
+    if (!ready || !appRef.current) return;
+    if (intro) holdMotion(1900);
+    return startMotion(appRef.current);
+  }, [ready, motionKey]);
 
   useEffect(() => {
     const onPop = () => {
@@ -139,6 +165,10 @@ export default function App() {
     );
   }
 
+  const screenKey = overlay ? `${overlay.kind}:${stack.length}` : `tab:${tab}`;
+  // Direction of the screen change for the slide: deeper, back, or another tab.
+  const dir = stack.length > prevDepth.current ? "push" : stack.length < prevDepth.current ? "pop" : "tab";
+
   let body;
   if (overlay?.kind === "session") body = <Session mode={overlay.mode} onClose={close} />;
   else if (overlay?.kind === "player") body = <Player id={overlay.id} nav={nav} onClose={close} />;
@@ -164,8 +194,10 @@ export default function App() {
     overlay?.kind === "games" || overlay?.kind === "player" || overlay?.kind === "story";
 
   return (
-    <div className="app">
-      {body}
+    <div className="app" ref={appRef}>
+      <div className="screen" key={screenKey} data-dir={dir}>
+        {body}
+      </div>
       {!fullscreen && (
         <nav className="tabbar">
           <div className="tabbar-inner">
@@ -180,6 +212,30 @@ export default function App() {
         </nav>
       )}
       <Toaster />
+      {intro && <Intro onDone={endIntro} />}
+    </div>
+  );
+}
+
+/** Launch curtain (once per launch, skipped with "Animaciones: Ninguna/Suaves"). */
+function Intro({ onDone }: { onDone: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (ref.current ? playIntro(ref.current, onDone) : undefined), [onDone]);
+  const hanko = getAppearance().hanko;
+  return (
+    <div className="intro" ref={ref} aria-hidden="true">
+      <div className="intro-inner">
+        <div className="intro-title jp">
+          {[..."言葉"].map((c, i) => (
+            <span key={i} className="char-mask">
+              <span className="char">{c}</span>
+            </span>
+          ))}
+        </div>
+        <div className="intro-sub">
+          KotobaPocket <span className="intro-hanko jp">{hanko}</span>
+        </div>
+      </div>
     </div>
   );
 }
