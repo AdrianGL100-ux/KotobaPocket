@@ -50,6 +50,12 @@ begin
     if p_base_rev <> 0 then
       return json_build_object('ok', false, 'rev', 0);
     end if;
+    -- Lock: this database is for one person. Only a couple of sync keys may
+    -- ever be created, so a stranger who got hold of the project URL and anon
+    -- key still can't use it as free storage.
+    if (select count(*) from public.kp_sync) >= 2 then
+      raise exception 'no more sync keys allowed in this project';
+    end if;
     insert into public.kp_sync (sync_key, data, rev) values (p_key, p_data, 1);
     return json_build_object('ok', true, 'rev', 1);
   end if;
