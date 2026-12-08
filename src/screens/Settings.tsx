@@ -223,7 +223,7 @@ export default function SettingsView({ onClose }: { onClose: () => void }) {
             onClick={async () => {
               setDl(0);
               await prefetchOffline((d, t) => setDl(d / t));
-              await db.kv.put({ key: "offlineReady", value: Date.now() });
+              await db.kv.put({ key: "offlineReady:v2", value: Date.now() });
               setDl(null);
               toast("Listo para usar sin conexión");
             }}

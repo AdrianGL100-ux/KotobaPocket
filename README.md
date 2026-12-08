@@ -17,10 +17,18 @@ App para aprender japonés desde el móvil, pensada para usarla fuera de casa y 
   - **＋ Tarjeta** guarda la frase, la traducción, una captura del fotograma y el audio de la frase.
   - **Shadowing**: suena la frase, grabas tu voz y luego oyes el original y tu versión.
   - **% de comprensión** de cada episodio y **palabras clave** (las desconocidas que más se repiten).
+  - **Prepara el capítulo**: antes de verlo, elige las palabras desconocidas más repetidas y las aprendes en una práctica rápida (se guardan como tarjetas con su frase).
+  - **Ajuste de subtítulos**: si van adelantados o atrasados, − / + los mueve 0,1 s. Se guarda por episodio.
+  - **Pronuncia**: dices la frase y el reconocimiento de voz del móvil la compara con el original (necesita conexión).
+  - **Modo bus**: solo audio, con la pantalla apagada y los controles del auricular o la pantalla de bloqueo. Repite cada frase 1, 2 o 3 veces, salta los silencios largos y puede ir más lento. Cuenta como estudio.
 - **Álbum**: todo el temario como un álbum de cromos. Incluye kana (en tabla, con hiragana y katakana separados en básicos, dakuten y combinados), palabras por tema, kanji, gramática, frases y las palabras guardadas de escenas.
   - Cada elemento aparece como por aprender, aprendiendo o dominado. Se puede filtrar y buscar en japonés, romaji o español.
+  - Los grupos de kana tienen **Escribir**: escribes con el dedo y cada trazo se comprueba (orden, sentido y posición). Si fallas, te enseña cómo va. Modo Guía (con el kana de fondo) o Memoria (solo el romaji).
   - Cada grupo tiene **Practicar**: es una práctica libre que no toca el calendario de repasos. Lo que aún no habías aprendido se enseña primero y al final puedes añadirlo a tus tarjetas.
-- **Lectura**: 20 historias graduadas en 4 niveles, con furigana, voz del móvil y traducción por frase. Tocas una palabra para guardarla. Te recomienda la historia que más entiendes sin que sea trivial (i+1).
+- **Minijuegos**: lluvia de kana, contrarreloj de 60 s y parejas, con los kana que ya sabes o con todos. Guardan récord y cuentan como estudio.
+- **Sellos**: 21 logros con forma de hanko (racha, kana, palabras, horas, escenas, pronunciación, escritura...). Al conseguir uno sale un aviso.
+- **Lectura**: 20 historias graduadas en 4 niveles, con furigana, voz del móvil y traducción por frase. Tocas una palabra para guardarla. Te recomienda la historia que más entiendes sin que sea trivial (i+1). Las frases también tienen **Pronuncia**.
+  - **Para ti**: si Opus OS está enlazado, cada noche a las 21:30 escribe en tu PC, con el modelo local de Ollama, una historia corta con las palabras que ya sabes y 2 o 3 nuevas del temario. Llega con la sincronización (empieza cuando sabes 20 kana).
 - **Progreso**: minutos de los últimos 14 días, tabla de hiragana y katakana, palabras, kanji y gramática.
 - **Apariencia** (Ajustes):
   - 5 temas: 夜 Yoru (noche con neón), 和紙 Washi (papel y tinta), 抹茶 Matcha, 桜 Sakura y 漫画 Manga (blanco y negro con trama).
@@ -99,5 +107,6 @@ Para regenerar el diccionario: descarga `JMdict_e.gz` de EDRDG en `vendor-data/`
 
 - Diccionario **JMdict** © Electronic Dictionary Research and Development Group, [CC BY-SA 4.0](https://www.edrdg.org/edrdg/licence.html). El fichero `public/data/dict.json` es una versión reducida y se distribuye con la misma licencia.
 - **kuromoji.js** (Apache-2.0) con el diccionario IPADIC.
+- Trazos de los kana de **KanjiVG** © Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). `public/data/strokes.json` se genera con `npm run strokes` desde los SVG de KanjiVG y se distribuye con la misma licencia.
 - **ts-fsrs** (MIT), **wanakana** (MIT), **Dexie** (Apache-2.0).
 - Ideas de la investigación de apps (Umi, jidoujisho, Migaku, jpdb, Mojio…): solo ideas, ningún código copiado.

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useStudy } from "../data";
-import { loadStories } from "../lib/content";
+import { loadAllStories } from "../lib/content";
 import { tokenizeMany, type Token } from "../lib/tokenizer";
 import { db, saveSettings } from "../lib/db";
 import { speak } from "../lib/media";
@@ -8,6 +8,7 @@ import { mineWord } from "../lib/mining";
 import { bump } from "../lib/stats";
 import type { Story } from "../lib/types";
 import RubyLine from "../components/RubyLine";
+import Pronounce from "../components/Pronounce";
 import WordSheet, { type MinePick } from "../components/WordSheet";
 import { toast } from "../ui";
 
@@ -22,7 +23,7 @@ export default function StoryView({ id, onClose }: { id: string; onClose: () => 
   const rate = settings?.speechRate ?? 0.9;
 
   useEffect(() => {
-    loadStories().then((all) => {
+    loadAllStories().then((all) => {
       const s = all.find((x) => x.id === id) ?? null;
       setStory(s);
       if (s) tokenizeMany(s.sentences.map((x) => x.jp)).then(setTokens, (e) => setErr(String(e.message ?? e)));
@@ -94,12 +95,26 @@ export default function StoryView({ id, onClose }: { id: string; onClose: () => 
             </button>
             {showEs.has(li) && <span className="es">{s.es}</span>}
           </div>
+          <Pronounce text={s.jp} />
         </div>
       ))}
+      {story.newWords?.length ? (
+        <div className="card small">
+          <b>Palabras nuevas de hoy:</b>{" "}
+          {story.newWords.map((w, i) => (
+            <span key={i}>
+              {i > 0 && " · "}
+              <span className="jp">{w.word}</span> ({w.reading}) = {w.meaning}
+            </span>
+          ))}
+        </div>
+      ) : null}
       <button className="btn primary block" style={{ marginTop: 16 }} onClick={() => void finish()}>
         He terminado ✓
       </button>
-      <p className="muted small center">Historias originales escritas para KotobaPocket.</p>
+      <p className="muted small center">
+        {story.source === "opus" ? "Escrita por Opus en tu PC con las palabras que ya sabes." : "Historias originales escritas para KotobaPocket."}
+      </p>
       {sel && <WordSheet token={sel.t} onClose={() => setSel(null)} onMine={mine} />}
     </main>
   );

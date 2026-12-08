@@ -61,6 +61,11 @@ export interface Story {
   titleEs: string;
   level: number;
   sentences: { jp: string; es: string }[];
+  /** Written by Opus for you (synced). */
+  source?: "opus";
+  newWords?: { word: string; reading: string; meaning: string }[];
+  createdAt?: number;
+  updatedAt?: number;
 }
 
 // ---- Study state (IndexedDB, synced) ----
@@ -100,6 +105,8 @@ export interface MinedCard {
   translation: string;
   source: string; // "Episode name · 12:31" or "Lectura: título"
   hasMedia: boolean; // image/audio stored locally only (not synced)
+  /** "dict": English JMdict gloss, so the card is self-graded instead of typed. */
+  meaningSource?: "syllabus" | "dict" | "user";
   createdAt: number;
   updatedAt: number;
   deleted?: boolean;
@@ -145,6 +152,7 @@ export interface VideoMeta {
   stored: boolean; // video copied into app storage (else re-pick the file each time)
   lines: number;
   comprehension?: number; // 0..1
+  offset?: number; // seconds added to every subtitle (to fix out-of-sync subs)
   createdAt: number;
 }
 

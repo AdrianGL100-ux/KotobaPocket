@@ -1,4 +1,6 @@
-import type { DayStat, MinedCard, SrsCard, WordMark } from "./types";
+import type { DayStat, MinedCard, SrsCard, Story, WordMark } from "./types";
+
+export type SyncedStory = Story & { updatedAt: number };
 
 /** What goes to the cloud: text only, no images/audio/videos. */
 export interface SyncPayload {
@@ -7,6 +9,8 @@ export interface SyncPayload {
   mined: Record<string, MinedCard>;
   words: Record<string, WordMark>;
   days: Record<string, DayStat>;
+  /** Stories Opus wrote for you (optional: older payloads have none). */
+  stories?: Record<string, SyncedStory>;
 }
 
 export function emptyPayload(): SyncPayload {
@@ -34,6 +38,7 @@ export function mergePayloads(a: SyncPayload, b: SyncPayload): SyncPayload {
     mined: mergeMap(a.mined ?? {}, b.mined ?? {}),
     words: mergeMap(a.words ?? {}, b.words ?? {}),
     days: mergeMap(a.days ?? {}, b.days ?? {}),
+    stories: mergeMap(a.stories ?? {}, b.stories ?? {}),
   };
 }
 

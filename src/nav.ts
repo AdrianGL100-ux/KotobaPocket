@@ -7,6 +7,10 @@ export type Overlay =
   | { kind: "story"; id: string }
   | { kind: "settings" }
   | { kind: "drill"; refs: DrillRef[]; title: string }
+  | { kind: "bus"; id: string }
+  | { kind: "write"; refs: string[] }
+  | { kind: "games" }
+  | { kind: "seals" }
   | null;
 
 export interface Nav {

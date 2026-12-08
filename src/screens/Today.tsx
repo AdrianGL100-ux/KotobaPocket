@@ -167,6 +167,28 @@ export default function Today({ nav }: { nav: Nav }) {
           <span className="muted small">{words > 0 ? `Palabras aprendidas: ${words}` : "Empieza por el hiragana."}</span>
         </section>
 
+        <section className="quick">
+          <button className="card btn quick-btn" onClick={() => nav.open({ kind: "games" })}>
+            <span className="k">遊</span>
+            <span>Minijuegos</span>
+          </button>
+          <button
+            className="card btn quick-btn"
+            onClick={() => {
+              const learnedKana = cards.filter((c) => c.kind === "kana" && c.fsrs.reps > 0).map((c) => c.ref);
+              const refs = learnedKana.length ? learnedKana.slice(-10) : syllabus.filter((s) => s.kind === "kana").slice(0, 5).map((s) => s.id);
+              nav.open({ kind: "write", refs });
+            }}
+          >
+            <span className="k">書</span>
+            <span>Escribir</span>
+          </button>
+          <button className="card btn quick-btn" onClick={() => nav.open({ kind: "seals" })}>
+            <span className="k">印</span>
+            <span>Sellos</span>
+          </button>
+        </section>
+
         <section className="grid2">
           <button className="card btn jump" onClick={() => (lastVideo ? nav.open({ kind: "player", id: lastVideo.id }) : nav.go("scenes"))}>
             <span className="k">映</span>

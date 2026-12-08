@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useStudy } from "./data";
 import type { Nav, Overlay, Tab } from "./nav";
-import { Toaster } from "./ui";
+import { Toaster, toast } from "./ui";
 import { dueCards } from "./lib/srs";
 import { startTracking } from "./lib/stats";
 import { syncQuietly } from "./lib/sync";
@@ -19,6 +19,11 @@ import Progress from "./screens/Progress";
 import SettingsView from "./screens/Settings";
 import Album from "./screens/Album";
 import Drill from "./screens/Drill";
+import Bus from "./screens/Bus";
+import Write from "./screens/Write";
+import Games from "./screens/Games";
+import Seals from "./screens/Seals";
+import { evaluate, loadAchContext, newlyUnlocked } from "./lib/achievements";
 
 const TABS: { id: Tab; ico: string; label: string }[] = [
   { id: "today", ico: "今", label: "Hoy" },
@@ -32,11 +37,16 @@ const TABS: { id: Tab; ico: string; label: string }[] = [
 export default function App() {
   const data = useStudy();
   const [tab, setTab] = useState<Tab>("today");
-  const [overlay, setOverlay] = useState<Overlay>(null);
+  // Overlays stack (player -> practice -> back to the player). Each one is a
+  // history entry, so the Android back button closes the top one.
+  const [stack, setStack] = useState<Exclude<Overlay, null>[]>([]);
+  const overlay: Overlay = stack[stack.length - 1] ?? null;
 
-  // Android back button closes overlays instead of leaving the app.
   useEffect(() => {
-    const onPop = () => setOverlay(null);
+    const onPop = () => {
+      const depth = Number(history.state?.depth ?? 0);
+      setStack((s) => s.slice(0, depth));
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -47,18 +57,18 @@ export default function App() {
       overlay,
       go: (t) => {
         setTab(t);
-        if (overlay) history.back();
+        if (stack.length) history.go(-stack.length);
       },
       open: (o) => {
-        history.pushState({ overlay: o.kind }, "");
-        setOverlay(o);
+        history.pushState({ overlay: o.kind, depth: stack.length + 1 }, "");
+        setStack([...stack, o]);
       },
       close: () => {
-        if (history.state?.overlay) history.back();
-        else setOverlay(null);
+        if (history.state?.depth) history.back();
+        else setStack((s) => s.slice(0, -1));
       },
     }),
-    [tab, overlay],
+    [tab, overlay, stack],
   );
 
   // Background jobs: active-time tracking, sync, offline download.
@@ -72,10 +82,11 @@ export default function App() {
     document.addEventListener("visibilitychange", onHide);
     const every = window.setInterval(() => void syncQuietly(), 5 * 60000);
     (async () => {
-      const done = await db.kv.get("offlineReady");
+      // Bump the key when new offline files are added (v2: stroke order).
+      const done = await db.kv.get("offlineReady:v2");
       if (!done && navigator.onLine) {
         await prefetchOffline();
-        await db.kv.put({ key: "offlineReady", value: Date.now() });
+        await db.kv.put({ key: "offlineReady:v2", value: Date.now() });
       }
     })();
     return () => {
@@ -86,6 +97,19 @@ export default function App() {
   }, []);
 
   const due = useMemo(() => dueCards(data.cards).length, [data.cards]);
+
+  // New seals: a toast when one is unlocked. The first run marks the old ones silently.
+  useEffect(() => {
+    if (!data.ready || !data.cur) return;
+    const cur = data.cur;
+    const t = setTimeout(async () => {
+      const first = !(await db.kv.get("ach-seen"));
+      const ctx = await loadAchContext({ cur, cards: data.cards, mined: data.mined, days: [...data.days.values()] });
+      const fresh = await newlyUnlocked(evaluate(ctx));
+      if (!first) for (const s of fresh) toast(`Nuevo sello ${s.a.kanji}: ${s.a.title}`);
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [data.ready, data.cur, data.cards, data.mined, data.days]);
   // New screen starts at the top.
   useEffect(() => {
     document.querySelector(".main")?.scrollTo(0, 0);
@@ -117,9 +141,13 @@ export default function App() {
 
   let body;
   if (overlay?.kind === "session") body = <Session mode={overlay.mode} onClose={close} />;
-  else if (overlay?.kind === "player") body = <Player id={overlay.id} onClose={close} />;
+  else if (overlay?.kind === "player") body = <Player id={overlay.id} nav={nav} onClose={close} />;
   else if (overlay?.kind === "story") body = <StoryView id={overlay.id} onClose={close} />;
   else if (overlay?.kind === "settings") body = <SettingsView onClose={close} />;
+  else if (overlay?.kind === "bus") body = <Bus id={overlay.id} onClose={close} />;
+  else if (overlay?.kind === "write") body = <Write refs={overlay.refs} onClose={close} />;
+  else if (overlay?.kind === "games") body = <Games onClose={close} />;
+  else if (overlay?.kind === "seals") body = <Seals onClose={close} />;
   else if (overlay?.kind === "drill") body = <Drill refs={overlay.refs} title={overlay.title} onClose={close} />;
   else if (tab === "today") body = <Today nav={nav} />;
   else if (tab === "scenes") body = <Scenes nav={nav} />;
@@ -128,7 +156,12 @@ export default function App() {
   else if (tab === "reading") body = <Reading nav={nav} />;
   else body = <Progress />;
 
-  const fullscreen = overlay?.kind === "session" || overlay?.kind === "drill" || overlay?.kind === "player" || overlay?.kind === "story";
+  const fullscreen =
+    overlay?.kind === "session" ||
+    overlay?.kind === "drill" ||
+    overlay?.kind === "bus" ||
+    overlay?.kind === "write" ||
+    overlay?.kind === "games" || overlay?.kind === "player" || overlay?.kind === "story";
 
   return (
     <div className="app">

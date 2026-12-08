@@ -11,6 +11,7 @@ export interface MineInput {
   source: string;
   image?: Blob | null;
   audio?: Blob | null;
+  meaningSource?: MinedCard["meaningSource"];
 }
 
 /** Saves a word from a scene or story as a flashcard (text synced, media local). */
@@ -27,6 +28,7 @@ export async function mineWord(input: MineInput): Promise<MinedCard> {
     translation: input.translation,
     source: input.source,
     hasMedia,
+    meaningSource: input.meaningSource,
     createdAt: now,
     updatedAt: now,
   };

@@ -12,6 +12,7 @@ export interface MinePick {
   word: string;
   reading: string;
   meaning: string;
+  meaningSource?: "syllabus" | "dict" | "user";
 }
 
 /** Bottom sheet for a tapped word: dictionary, frequency, and what to do with it. */
@@ -95,7 +96,12 @@ export default function WordSheet({
           onClick={async () => {
             setBusy(true);
             try {
-              await onMine({ word: token.lemma, reading: lemmaReading, meaning: meaning || "(sin traducción)" });
+              await onMine({
+                word: token.lemma,
+                reading: lemmaReading,
+                meaning: meaning || "(sin traducción)",
+                meaningSource: fromSyllabus ? "syllabus" : "dict",
+              });
               toast("Añadida a tus tarjetas");
               onClose();
             } catch (e) {

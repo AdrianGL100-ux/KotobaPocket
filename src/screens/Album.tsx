@@ -44,12 +44,14 @@ function Group({
   refs,
   status,
   onDrill,
+  onWrite,
   children,
 }: {
   title: string;
   refs: DrillRef[];
   status: (ref: string) => Status;
   onDrill: (refs: DrillRef[], title: string) => void;
+  onWrite?: (refs: DrillRef[]) => void;
   children: ReactNode;
 }) {
   const got = refs.filter((r) => status(r.ref) !== "new").length;
@@ -61,6 +63,11 @@ function Group({
           {got}/{refs.length}
         </span>
         <span className="spacer" />
+        {onWrite && (
+          <button className="btn sm ghost" onClick={() => onWrite(refs)} disabled={!refs.length}>
+            Escribir
+          </button>
+        )}
         <button className="btn sm" onClick={() => onDrill(refs, title)} disabled={!refs.length}>
           Practicar
         </button>
@@ -161,7 +168,14 @@ export default function Album({ nav }: { nav: Nav }) {
             {groups
               .filter((g) => g.items.length)
               .map((g) => (
-                <Group status={status} onDrill={drill} key={g.title} title={g.title} refs={g.items.map((k) => ({ ref: k.id, kind: "kana" }))}>
+                <Group
+                  status={status}
+                  onDrill={drill}
+                  onWrite={(refs) => nav.open({ kind: "write", refs: refs.map((r) => r.ref) })}
+                  key={g.title}
+                  title={g.title}
+                  refs={g.items.map((k) => ({ ref: k.id, kind: "kana" }))}
+                >
                   <div className={`kgrid ${g.title === "Combinados" ? "wide" : ""}`}>
                     {g.title === "Básicos" ? gojuonCells(g.items) : g.items.map((k) => kanaCell(k))}
                   </div>
@@ -354,7 +368,20 @@ export default function Album({ nav }: { nav: Nav }) {
           <div className="row">
             {detail.content && (
               <button className="btn" style={{ flex: 1 }} onClick={() => void sayItem(detail.content!, rate)}>
-                🔊 Escuchar
+                🔊
+              </button>
+            )}
+            {detail.kind === "kana" && (
+              <button
+                className="btn"
+                style={{ flex: 1 }}
+                onClick={() => {
+                  const d = detail;
+                  setDetail(null);
+                  nav.open({ kind: "write", refs: [d.ref] });
+                }}
+              >
+                Escribir
               </button>
             )}
             <button

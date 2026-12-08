@@ -1,5 +1,5 @@
 import { db, emitChange, getSettings, saveSettings } from "./db";
-import { changedSince, emptyPayload, mergePayloads, type SyncPayload } from "./merge";
+import { changedSince, emptyPayload, mergePayloads, type SyncPayload, type SyncedStory } from "./merge";
 import type { SyncConfig } from "./types";
 
 export function newSyncKey(): string {
@@ -44,12 +44,18 @@ async function rpc<T>(cfg: SyncConfig, fn: string, body: object): Promise<T> {
   return (await res.json()) as T;
 }
 
+/** Stories from Opus, kept in kv as `{ id: story }`. */
+export async function localStories(): Promise<Record<string, SyncedStory>> {
+  return ((await db.kv.get("opusStories"))?.value as Record<string, SyncedStory>) ?? {};
+}
+
 async function localPayload(): Promise<SyncPayload> {
   const p = emptyPayload();
   for (const c of await db.cards.toArray()) p.cards[c.id] = c;
   for (const m of await db.mined.toArray()) p.mined[m.id] = m;
   for (const w of await db.words.toArray()) p.words[w.lemma] = w;
   for (const d of await db.days.toArray()) p.days[d.key] = d;
+  p.stories = await localStories();
   return p;
 }
 
@@ -83,7 +89,9 @@ async function doSync(): Promise<SyncResult> {
     const newMined = changedSince(local.mined, merged.mined);
     const newWords = changedSince(local.words, merged.words);
     const newDays = changedSince(local.days, merged.days);
-    const pulled = newCards.length + newMined.length + newWords.length + newDays.length;
+    const newStories = changedSince(local.stories ?? {}, merged.stories ?? {});
+    if (newStories.length) await db.kv.put({ key: "opusStories", value: merged.stories });
+    const pulled = newCards.length + newMined.length + newWords.length + newDays.length + newStories.length;
     if (pulled) {
       await db.transaction("rw", [db.cards, db.mined, db.words, db.days], async () => {
         await db.cards.bulkPut(newCards);

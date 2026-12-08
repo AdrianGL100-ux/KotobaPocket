@@ -42,7 +42,7 @@ export default defineConfig({
           },
           {
             // Syllabus and stories: show the cached copy, refresh in the background.
-            urlPattern: ({ url }) => /\/data\/(curriculum|stories)\.json$/.test(url.pathname),
+            urlPattern: ({ url }) => /\/data\/(curriculum|stories|strokes)\.json$/.test(url.pathname),
             handler: "StaleWhileRevalidate",
             options: { cacheName: "kp-content", cacheableResponse: { statuses: [0, 200] } },
           },

@@ -24,7 +24,8 @@ export function quizFor(kind: CardKind, c: ContentItem | null, mined?: MinedCard
     const parts = mined.sentence.split(mined.word);
     return {
       label: "Palabra minada",
-      mode: "type",
+      // Dictionary meanings are English glosses: typing them in Spanish would never match.
+      mode: mined.meaningSource === "dict" ? "self" : "type",
       placeholder: "¿Qué significa la palabra marcada?",
       check: (s) => checkMeaning(s, mined.meaning),
       prompt: (

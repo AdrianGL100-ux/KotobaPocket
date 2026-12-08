@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useStudy } from "../data";
 import type { Nav } from "../nav";
-import { loadStories } from "../lib/content";
+import { loadAllStories } from "../lib/content";
 import { tokenizeMany } from "../lib/tokenizer";
 import { comprehension } from "../lib/knowledge";
 import { db } from "../lib/db";
@@ -17,7 +17,7 @@ export default function Reading({ nav }: { nav: Nav }) {
   const hiraDone = cards.filter((c) => c.kind === "kana" && c.fsrs.reps > 0).length;
 
   useEffect(() => {
-    loadStories().then(setStories, (e) => setErr(e.message));
+    loadAllStories().then(setStories, (e) => setErr(e.message));
     void db.kv.get("storiesRead").then((r) => setRead((r?.value as Record<string, number>) ?? {}));
   }, []);
 
@@ -43,6 +43,8 @@ export default function Reading({ nav }: { nav: Nav }) {
   // Recommended: the unread story you understand best that's still ≤ 95 %, i.e. "i+1".
   const unread = (stories ?? []).filter((s) => !read[s.id] && scores[s.id] != null);
   const byScore = (a: Story, b: Story) => scores[b.id] - scores[a.id];
+  const forYou = (stories ?? []).filter((s) => s.source === "opus");
+  const builtin = (stories ?? []).filter((s) => s.source !== "opus");
   const recommended = unread.filter((s) => scores[s.id] <= 0.95).sort(byScore)[0] ?? unread.sort(byScore)[0];
 
   return (
@@ -65,7 +67,28 @@ export default function Reading({ nav }: { nav: Nav }) {
           </div>
         )}
         {!stories && !err && <Empty big="読">Cargando historias…</Empty>}
-        {stories?.map((s) => (
+        {forYou.length > 0 && (
+          <>
+            <h2 className="section-title">Para ti · de Opus</h2>
+            {forYou.map((s) => (
+              <div key={s.id} className="card episode for-you" style={{ cursor: "pointer" }} onClick={() => nav.open({ kind: "story", id: s.id })}>
+                <div className="pct" style={{ color: scores[s.id] == null ? "var(--muted)" : scores[s.id] >= 0.9 ? "var(--good)" : "var(--accent2)" }}>
+                  {scores[s.id] == null ? "…" : `${Math.round(scores[s.id] * 100)}%`}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div className="jp" style={{ fontSize: 18 }}>{s.title}</div>
+                  <div className="muted small">
+                    {s.titleEs} · {s.createdAt ? new Date(s.createdAt).toLocaleDateString("es-ES", { day: "numeric", month: "short" }) : ""}
+                    {s.newWords?.length ? ` · ${s.newWords.length} nuevas` : ""}
+                  </div>
+                </div>
+                {read[s.id] ? <span className="chip good">✓ leída</span> : <span className="chip">nueva</span>}
+              </div>
+            ))}
+            <h2 className="section-title">Biblioteca</h2>
+          </>
+        )}
+        {builtin.map((s) => (
           <div key={s.id} className="card episode" style={{ cursor: "pointer" }} onClick={() => nav.open({ kind: "story", id: s.id })}>
             <div className="pct" style={{ color: scores[s.id] == null ? "var(--muted)" : scores[s.id] >= 0.9 ? "var(--good)" : scores[s.id] >= 0.6 ? "var(--accent2)" : "var(--bad)" }}>
               {scores[s.id] == null ? "…" : `${Math.round(scores[s.id] * 100)}%`}

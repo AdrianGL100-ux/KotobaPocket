@@ -21,6 +21,16 @@ export function loadStories(): Promise<Story[]> {
   return storiesP;
 }
 
+/** Opus's stories for you (newest first), then the built-in ones. */
+export async function loadAllStories(): Promise<Story[]> {
+  const { db } = await import("./db");
+  const mine = Object.values(((await db.kv.get("opusStories"))?.value as Record<string, Story>) ?? {}).sort(
+    (a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0),
+  );
+  const builtin = await loadStories().catch(() => [] as Story[]);
+  return [...mine, ...builtin];
+}
+
 export type ContentItem =
   | { type: "kana"; item: Kana }
   | { type: "vocab"; item: Vocab }
@@ -50,6 +60,7 @@ export async function prefetchOffline(onProgress?: (done: number, total: number)
   const files = [
     "data/dict.json",
     "data/stories.json",
+    "data/strokes.json",
     ...kuromoji,
     ...cur.phrases.filter((p) => p.audio).map((p) => p.audio as string),
   ];

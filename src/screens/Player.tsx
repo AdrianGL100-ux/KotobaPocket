@@ -11,12 +11,15 @@ import { comprehension } from "../lib/knowledge";
 import { fmtTime } from "../lib/dates";
 import type { VideoMeta } from "../lib/types";
 import RubyLine from "../components/RubyLine";
+import Pronounce from "../components/Pronounce";
+import PrepareEpisode from "../components/PrepareEpisode";
+import type { Nav } from "../nav";
 import WordSheet, { type MinePick } from "../components/WordSheet";
-import { Sheet, toast } from "../ui";
+import { toast } from "../ui";
 
 type SubsMode = "show" | "listen"; // listen = hidden until the line ends
 
-export default function Player({ id, onClose }: { id: string; onClose: () => void }) {
+export default function Player({ id, nav, onClose }: { id: string; nav: Nav; onClose: () => void }) {
   const { known, ignored, settings } = useStudy();
   const [meta, setMeta] = useState<VideoMeta | null>(null);
   const [src, setSrc] = useState<string | null>(null);
@@ -40,7 +43,11 @@ export default function Player({ id, onClose }: { id: string; onClose: () => voi
   const autoPause = settings?.autoPause ?? true;
   const furiMode = settings?.furigana ?? "unknown";
 
-  const cues: Cue[] = useMemo(() => (meta ? parseSubtitles(meta.subs) : []), [meta]);
+  const [offset, setOffset] = useState(0);
+  const cues: Cue[] = useMemo(
+    () => (meta ? parseSubtitles(meta.subs).map((c) => ({ ...c, start: c.start + offset, end: c.end + offset })) : []),
+    [meta, offset],
+  );
   const trans: Cue[] = useMemo(() => (meta?.trans ? parseSubtitles(meta.trans) : []), [meta]);
   const cue = cues[idx];
 
@@ -51,6 +58,7 @@ export default function Player({ id, onClose }: { id: string; onClose: () => voi
       const m = await db.videos.get(id);
       if (!m) return onClose();
       setMeta(m);
+      setOffset(m.offset ?? 0);
       setIdx(Math.min(m.lastLine, Math.max(0, m.lines - 1)));
       const file = m.stored ? await loadVideo(id) : null;
       if (file) {
@@ -64,10 +72,18 @@ export default function Player({ id, onClose }: { id: string; onClose: () => voi
   }, [id, onClose]);
 
   // Tokenize all lines once.
+  const cueTexts = useMemo(() => (meta ? parseSubtitles(meta.subs).map((c) => c.text) : []), [meta]);
   useEffect(() => {
-    if (!cues.length) return;
-    tokenizeMany(cues.map((c) => c.text)).then(setTokens, (e) => setTokErr(String(e.message ?? e)));
-  }, [cues]);
+    if (!cueTexts.length) return;
+    tokenizeMany(cueTexts).then(setTokens, (e) => setTokErr(String(e.message ?? e)));
+  }, [cueTexts]);
+
+  function shiftSubs(delta: number) {
+    if (!meta) return;
+    const next = Math.round((offset + delta) * 10) / 10;
+    setOffset(next);
+    void db.videos.update(meta.id, { offset: next });
+  }
 
   // Resume at the saved line.
   const onLoaded = useCallback(() => {
@@ -257,7 +273,7 @@ export default function Player({ id, onClose }: { id: string; onClose: () => voi
           </div>
         </div>
         {comp && comp.unknownTop.length > 0 && (
-          <button className="btn sm" onClick={() => setPrelesson(true)}>Palabras clave</button>
+          <button className="btn sm primary" onClick={() => setPrelesson(true)}>Prepara el capítulo</button>
         )}
       </div>
 
@@ -293,6 +309,12 @@ export default function Player({ id, onClose }: { id: string; onClose: () => voi
           <button className={`chip ${showTrans ? "on" : ""}`} onClick={() => setShowTrans(!showTrans)}>ES</button>
         )}
         <button className="chip" onClick={() => void shadow()} disabled={!!busy}>🎙 Shadowing</button>
+        <button className="chip" onClick={() => nav.open({ kind: "bus", id: meta.id })}>🚌 Modo bus</button>
+        <span className="chip sync-adj" aria-label="Desfase de subtítulos">
+          <button onClick={() => shiftSubs(-0.1)} aria-label="Adelantar subtítulos">−</button>
+          Subs {offset > 0 ? "+" : ""}{offset.toFixed(1)} s
+          <button onClick={() => shiftSubs(0.1)} aria-label="Retrasar subtítulos">+</button>
+        </span>
       </div>
 
       <div className="line-card">
@@ -318,6 +340,9 @@ export default function Player({ id, onClose }: { id: string; onClose: () => voi
             {showTrans && trans.length > 0 && <div className="trans">{alignTranslation(cue, trans)}</div>}
           </div>
         )}
+        {cue && !hideSubs && (
+          <Pronounce text={cue.text.replace(/\n/g, "")} onStart={() => videoRef.current?.pause()} />
+        )}
         {!tokens && !tokErr && <div className="muted small">Preparando el analizador de japonés (la primera vez tarda un poco)…</div>}
       </div>
 
@@ -331,32 +356,19 @@ export default function Player({ id, onClose }: { id: string; onClose: () => voi
       </div>
 
       {sel && <WordSheet token={sel.t} onClose={() => setSel(null)} onMine={mine} />}
-      {prelesson && comp && (
-        <Sheet onClose={() => setPrelesson(false)}>
-          <h3 style={{ marginTop: 0 }}>Palabras clave del episodio</h3>
-          <p className="muted small">Las que más se repiten y todavía no sabes. Tócalas para verlas y añadirlas.</p>
-          {comp.unknownTop.slice(0, 15).map((u) => {
-            const lineIdx = tokens!.findIndex((line) => line.some((t) => t.lemma === u.lemma));
-            const tok = lineIdx >= 0 ? tokens![lineIdx].find((t) => t.lemma === u.lemma)! : null;
-            return (
-              <div
-                key={u.lemma}
-                className="tl"
-                style={{ display: "flex", gap: 10, padding: "8px 4px", cursor: "pointer" }}
-                onClick={() => {
-                  if (!tok) return;
-                  setPrelesson(false);
-                  seekLine(lineIdx, false);
-                  setSel({ t: tok, i: tokens![lineIdx].indexOf(tok) });
-                }}
-              >
-                <span className="jp" style={{ fontSize: 18, minWidth: 80 }}>{u.lemma}</span>
-                <span className="muted small" style={{ flex: 1 }}>sale {u.count} {u.count === 1 ? "vez" : "veces"}</span>
-                <span>›</span>
-              </div>
-            );
-          })}
-        </Sheet>
+      {prelesson && comp && tokens && (
+        <PrepareEpisode
+          meta={meta}
+          cues={cues}
+          trans={trans}
+          tokens={tokens}
+          unknownTop={comp.unknownTop}
+          onClose={() => setPrelesson(false)}
+          onDrill={(refs) => {
+            setPrelesson(false);
+            nav.open({ kind: "drill", refs, title: "Prepara el capítulo" });
+          }}
+        />
       )}
     </main>
   );

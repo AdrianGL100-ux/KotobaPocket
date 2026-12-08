@@ -48,11 +48,14 @@ export function bump(counter: Counter, n = 1) {
 }
 
 // ---- Active study time ----
-// Counts 10 s ticks while the app is visible AND (you touched something in the
-// last 60 s OR a video/audio is playing). Idle screens don't inflate minutes.
+// Counts time while the app is visible AND (you touched something in the last
+// 60 s OR a video/audio is playing). Idle screens don't inflate minutes.
+// Bus mode keeps counting with the screen off (background audio).
 let lastActivity = 0;
 let playing = 0;
+let backgroundPlaying = 0;
 let started = false;
+let lastTick = 0;
 
 export function markActivity() {
   lastActivity = Date.now();
@@ -63,22 +66,33 @@ export function setPlaying(on: boolean) {
   markActivity();
 }
 
+/** Audio that should count even with the screen off (bus mode). */
+export function setBackgroundPlaying(on: boolean) {
+  backgroundPlaying = Math.max(0, backgroundPlaying + (on ? 1 : -1));
+  markActivity();
+}
+
 export function startTracking() {
   if (started) return;
   started = true;
   for (const ev of ["pointerdown", "keydown", "scroll", "touchstart"]) {
     window.addEventListener(ev, markActivity, { passive: true, capture: true });
   }
+  lastTick = Date.now();
   setInterval(() => {
-    if (document.visibilityState !== "visible") return;
-    if (playing > 0 || Date.now() - lastActivity < 60000) {
-      void update((d) => {
-        d.seconds += 10;
-        const hours = d.hours?.length === 24 ? d.hours : Array<number>(24).fill(0);
-        hours[madridHour()] += 10;
-        d.hours = hours;
-      });
-    }
+    const now = Date.now();
+    // Timers can be throttled in the background: count the real time elapsed (capped).
+    const secs = Math.round(Math.min(70000, now - lastTick) / 1000);
+    lastTick = now;
+    const visible = document.visibilityState === "visible";
+    const active = backgroundPlaying > 0 || (visible && (playing > 0 || now - lastActivity < 60000));
+    if (!active || secs <= 0) return;
+    void update((d) => {
+      d.seconds += secs;
+      const hours = d.hours?.length === 24 ? d.hours : Array<number>(24).fill(0);
+      hours[madridHour()] += secs;
+      d.hours = hours;
+    });
   }, 10000);
 }
 
