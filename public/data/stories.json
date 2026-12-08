@@ -1,0 +1,225 @@
+{
+  "note": "Historias graduadas originales para KotobaPocket. Nivel 1 = primeras palabras; 4 = final de N5.",
+  "stories": [
+    {
+      "id": "s01", "title": "わたしの いぬ", "titleEs": "Mi perro", "level": 1,
+      "sentences": [
+        { "jp": "これは わたしの いぬです。", "es": "Este es mi perro." },
+        { "jp": "なまえは ポチです。", "es": "Se llama Pochi." },
+        { "jp": "ポチは ちいさいです。", "es": "Pochi es pequeño." },
+        { "jp": "ポチは とても げんきです。", "es": "Pochi tiene mucha energía." },
+        { "jp": "わたしは ポチが すきです。", "es": "Me gusta Pochi." }
+      ]
+    },
+    {
+      "id": "s02", "title": "おはよう", "titleEs": "Buenos días", "level": 1,
+      "sentences": [
+        { "jp": "あさです。", "es": "Es por la mañana." },
+        { "jp": "おかあさんが 「おはよう」と いいます。", "es": "Mamá dice «buenos días»." },
+        { "jp": "わたしも 「おはよう ございます」と いいます。", "es": "Yo también digo «buenos días»." },
+        { "jp": "あさごはんは パンです。", "es": "El desayuno es pan." },
+        { "jp": "パンは おいしいです。", "es": "El pan está rico." }
+      ]
+    },
+    {
+      "id": "s03", "title": "がっこう", "titleEs": "La escuela", "level": 1,
+      "sentences": [
+        { "jp": "わたしは がくせいです。", "es": "Soy estudiante." },
+        { "jp": "がっこうは おおきいです。", "es": "La escuela es grande." },
+        { "jp": "せんせいは やさしいです。", "es": "El profesor es amable." },
+        { "jp": "ともだちは たなかさんです。", "es": "Mi amigo es Tanaka." },
+        { "jp": "たなかさんは にほんじんです。", "es": "Tanaka es japonés." },
+        { "jp": "わたしは スペインじんです。", "es": "Yo soy español." }
+      ]
+    },
+    {
+      "id": "s04", "title": "ねこと さかな", "titleEs": "El gato y el pescado", "level": 1,
+      "sentences": [
+        { "jp": "ねこが います。", "es": "Hay un gato." },
+        { "jp": "ねこは さかなが すきです。", "es": "Al gato le gusta el pescado." },
+        { "jp": "テーブルの うえに さかなが あります。", "es": "Encima de la mesa hay un pescado." },
+        { "jp": "ねこは さかなを みます。", "es": "El gato mira el pescado." },
+        { "jp": "あっ！ さかなが ありません！", "es": "¡Ah! ¡El pescado ya no está!" },
+        { "jp": "ねこは うれしいです。", "es": "El gato está contento." }
+      ]
+    },
+    {
+      "id": "s05", "title": "コンビニ", "titleEs": "La tienda 24 horas", "level": 2,
+      "sentences": [
+        { "jp": "よる、コンビニに いきます。", "es": "Por la noche voy al konbini." },
+        { "jp": "おにぎりと おちゃを かいます。", "es": "Compro un onigiri y té." },
+        { "jp": "「いらっしゃいませ。」", "es": "«Bienvenido.»" },
+        { "jp": "「これを ください。」", "es": "«Esto, por favor.»" },
+        { "jp": "「ぜんぶで 三百円です。」", "es": "«Son trescientos yenes en total.»" },
+        { "jp": "「ありがとう ございます。」", "es": "«Muchas gracias.»" },
+        { "jp": "いえで おにぎりを 食べます。", "es": "Me como el onigiri en casa." }
+      ]
+    },
+    {
+      "id": "s06", "title": "わたしの 一日", "titleEs": "Mi día", "level": 2,
+      "sentences": [
+        { "jp": "わたしは 七時に おきます。", "es": "Me levanto a las siete." },
+        { "jp": "八時に がっこうへ いきます。", "es": "A las ocho voy a la escuela." },
+        { "jp": "ひるごはんは 十二時に 食べます。", "es": "Como a las doce." },
+        { "jp": "ごご、ともだちと としょかんで べんきょうします。", "es": "Por la tarde estudio con un amigo en la biblioteca." },
+        { "jp": "よる、テレビで アニメを 見ます。", "es": "Por la noche veo anime en la tele." },
+        { "jp": "十一時に ねます。", "es": "Me acuesto a las once." }
+      ]
+    },
+    {
+      "id": "s07", "title": "あめの 日", "titleEs": "Un día de lluvia", "level": 2,
+      "sentences": [
+        { "jp": "きょうは あめです。", "es": "Hoy llueve." },
+        { "jp": "かさが ありません。", "es": "No tengo paraguas." },
+        { "jp": "えきまで はしります。", "es": "Corro hasta la estación." },
+        { "jp": "ふくが ぬれました。", "es": "Se me ha mojado la ropa." },
+        { "jp": "でも、でんしゃは あたたかいです。", "es": "Pero el tren está calentito." },
+        { "jp": "あしたは はれですか。", "es": "¿Mañana hará sol?" }
+      ]
+    },
+    {
+      "id": "s08", "title": "ラーメンや", "titleEs": "El restaurante de ramen", "level": 2,
+      "sentences": [
+        { "jp": "おなかが すきました。", "es": "Tengo hambre." },
+        { "jp": "えきの ちかくに ラーメンやが あります。", "es": "Cerca de la estación hay un restaurante de ramen." },
+        { "jp": "みせは ちいさいですが、にんきが あります。", "es": "El local es pequeño, pero es popular." },
+        { "jp": "わたしは みそラーメンを たのみます。", "es": "Pido un ramen de miso." },
+        { "jp": "すこし からいですが、とても おいしいです。", "es": "Pica un poco, pero está buenísimo." },
+        { "jp": "「ごちそうさまでした！」", "es": "«¡Gracias por la comida!»" }
+      ]
+    },
+    {
+      "id": "s09", "title": "かぞく", "titleEs": "La familia", "level": 2,
+      "sentences": [
+        { "jp": "わたしの かぞくは 四人です。", "es": "Mi familia somos cuatro." },
+        { "jp": "ちちと ははと あにと わたしです。", "es": "Mi padre, mi madre, mi hermano mayor y yo." },
+        { "jp": "ちちは かいしゃいんです。", "es": "Mi padre es oficinista." },
+        { "jp": "ははは りょうりが じょうずです。", "es": "Mi madre cocina muy bien." },
+        { "jp": "あには だいがくせいで、サッカーが すきです。", "es": "Mi hermano es universitario y le gusta el fútbol." },
+        { "jp": "にちようびは みんなで ごはんを 食べます。", "es": "Los domingos comemos todos juntos." }
+      ]
+    },
+    {
+      "id": "s10", "title": "ねこの まち", "titleEs": "El pueblo de los gatos", "level": 3,
+      "sentences": [
+        { "jp": "うみの ちかくに 小さい まちが あります。", "es": "Cerca del mar hay un pueblo pequeño." },
+        { "jp": "この まちには ねこが たくさん います。", "es": "En este pueblo hay muchos gatos." },
+        { "jp": "人より ねこの ほうが おおいです。", "es": "Hay más gatos que personas." },
+        { "jp": "ねこたちは みちで ねたり、あそんだり します。", "es": "Los gatos duermen y juegan en la calle." },
+        { "jp": "りょこうしゃは しゃしんを とりに きます。", "es": "Los turistas vienen a hacer fotos." },
+        { "jp": "わたしも いつか 行きたいです。", "es": "Yo también quiero ir algún día." }
+      ]
+    },
+    {
+      "id": "s11", "title": "しゅくだい", "titleEs": "Los deberes", "level": 3,
+      "sentences": [
+        { "jp": "きのう、しゅくだいを わすれました。", "es": "Ayer me olvidé de los deberes." },
+        { "jp": "せんせいは 「どうして？」と ききました。", "es": "El profesor preguntó «¿por qué?»." },
+        { "jp": "「ゲームを して いました……」", "es": "«Estaba jugando a un videojuego…»" },
+        { "jp": "せんせいは わらいませんでした。", "es": "El profesor no se rió." },
+        { "jp": "きょうは ゲームを する まえに、しゅくだいを します。", "es": "Hoy hago los deberes antes de jugar." },
+        { "jp": "でも、ゲームの ほうが たのしいです。", "es": "Pero los videojuegos son más divertidos." }
+      ]
+    },
+    {
+      "id": "s12", "title": "はじめての 東京", "titleEs": "Mi primera vez en Tokio", "level": 3,
+      "sentences": [
+        { "jp": "らいねん、東京へ 行きます。", "es": "El año que viene voy a Tokio." },
+        { "jp": "ひこうきで 十四時間 かかります。", "es": "En avión se tarda catorce horas." },
+        { "jp": "あさくさで おてらを 見たいです。", "es": "Quiero ver el templo de Asakusa." },
+        { "jp": "あきはばらで マンガを かいたいです。", "es": "Quiero comprar manga en Akihabara." },
+        { "jp": "でも、日本語が まだ へたです。", "es": "Pero mi japonés todavía es flojo." },
+        { "jp": "だから、まいにち べんきょうして います。", "es": "Por eso estudio todos los días." }
+      ]
+    },
+    {
+      "id": "s13", "title": "なつまつり", "titleEs": "El festival de verano", "level": 3,
+      "sentences": [
+        { "jp": "八月に なつまつりが あります。", "es": "En agosto hay un festival de verano." },
+        { "jp": "ゆかたを きて、ともだちと 行きました。", "es": "Fui con amigos, vestido con yukata." },
+        { "jp": "やたいで やきそばと かきごおりを 買いました。", "es": "En los puestos compré yakisoba y granizado." },
+        { "jp": "よる、はなびが はじまりました。", "es": "Por la noche empezaron los fuegos artificiales." },
+        { "jp": "そらが あかや みどりに なりました。", "es": "El cielo se volvió rojo y verde." },
+        { "jp": "とても きれいで、しずかに 見て いました。", "es": "Era tan bonito que lo miraba en silencio." }
+      ]
+    },
+    {
+      "id": "s14", "title": "でんしゃで", "titleEs": "En el tren", "level": 3,
+      "sentences": [
+        { "jp": "あさの でんしゃは 人が おおいです。", "es": "El tren de la mañana va lleno de gente." },
+        { "jp": "みんな スマホを 見て います。", "es": "Todos están mirando el móvil." },
+        { "jp": "でんしゃの 中で でんわを しては いけません。", "es": "En el tren no se puede hablar por teléfono." },
+        { "jp": "おばあさんが のって きました。", "es": "Subió una señora mayor." },
+        { "jp": "わたしは せきを ゆずりました。", "es": "Le cedí el asiento." },
+        { "jp": "「どうも ありがとう。」と 言って くれました。", "es": "Me dijo «muchas gracias»." }
+      ]
+    },
+    {
+      "id": "s15", "title": "あたらしい ともだち", "titleEs": "Un amigo nuevo", "level": 4,
+      "sentences": [
+        { "jp": "先週、クラスに あたらしい 学生が 来ました。", "es": "La semana pasada llegó un alumno nuevo a la clase." },
+        { "jp": "かれの なまえは ケンで、大阪から 来たそうです。", "es": "Se llama Ken y dicen que viene de Osaka." },
+        { "jp": "ケンさんは おもしろくて、よく じょうだんを 言います。", "es": "Ken es divertido y hace bromas a menudo." },
+        { "jp": "大阪の ことばは 東京の ことばと すこし ちがいます。", "es": "La forma de hablar de Osaka es algo distinta de la de Tokio." },
+        { "jp": "「ありがとう」は 大阪では 「おおきに」と 言う ことも あります。", "es": "En Osaka a veces dicen «ookini» en lugar de «arigatou»." },
+        { "jp": "こんど いっしょに たこやきを 食べに 行く やくそくを しました。", "es": "Quedamos en ir juntos a comer takoyaki." }
+      ]
+    },
+    {
+      "id": "s16", "title": "かぜ", "titleEs": "El resfriado", "level": 4,
+      "sentences": [
+        { "jp": "けさ おきたら、あたまが いたかったです。", "es": "Esta mañana al levantarme me dolía la cabeza." },
+        { "jp": "ねつも 三十八度 ありました。", "es": "También tenía 38 de fiebre." },
+        { "jp": "がっこうを 休んで、びょういんへ 行きました。", "es": "Falté a clase y fui al hospital." },
+        { "jp": "いしゃは 「かぜですね。くすりを のんで、よく ねて ください。」と 言いました。", "es": "El médico dijo: «Es un resfriado. Tómese la medicina y descanse bien»." },
+        { "jp": "一日中 ベッドで アニメを 見て いました。", "es": "Pasé todo el día en la cama viendo anime." },
+        { "jp": "かぜの 日も、日本語の べんきょうに なりました。", "es": "Incluso el día del resfriado me sirvió para estudiar japonés." }
+      ]
+    },
+    {
+      "id": "s17", "title": "ゆうしゃの たび", "titleEs": "El viaje del héroe", "level": 4,
+      "sentences": [
+        { "jp": "むかし、小さい むらに わかい ゆうしゃが いました。", "es": "Hace mucho, en una aldea pequeña vivía un joven héroe." },
+        { "jp": "ある 日、まおうが むらの ひかりを ぬすみました。", "es": "Un día, el rey demonio robó la luz de la aldea." },
+        { "jp": "ゆうしゃは けんを もって、ひとりで たびに 出ました。", "es": "El héroe cogió su espada y partió solo de viaje." },
+        { "jp": "もりで まほうつかいの おんなの子に 会いました。", "es": "En el bosque conoció a una chica maga." },
+        { "jp": "「わたしも 行く！ ひとりより ふたりの ほうが つよいよ。」", "es": "«¡Yo también voy! Dos son más fuertes que uno.»" },
+        { "jp": "ふたりは ながい たびの あと、まおうの しろに つきました。", "es": "Tras un largo viaje, los dos llegaron al castillo del rey demonio." },
+        { "jp": "そして、むらに ひかりが もどりました。", "es": "Y la luz volvió a la aldea." }
+      ]
+    },
+    {
+      "id": "s18", "title": "日本語の べんきょう", "titleEs": "Estudiar japonés", "level": 4,
+      "sentences": [
+        { "jp": "わたしは 七月から 日本語を べんきょうして います。", "es": "Estudio japonés desde julio." },
+        { "jp": "さいしょは ひらがなも 読めませんでした。", "es": "Al principio ni siquiera sabía leer hiragana." },
+        { "jp": "今は アニメの かんたんな ことばが わかります。", "es": "Ahora entiendo las palabras fáciles del anime." },
+        { "jp": "かんじは むずかしいですが、すこしずつ おぼえて います。", "es": "Los kanji son difíciles, pero los voy aprendiendo poco a poco." },
+        { "jp": "まいにち 二十分 べんきょうする ことが たいせつです。", "es": "Lo importante es estudiar veinte minutos cada día." },
+        { "jp": "いつか じまくなしで アニメを 見たいです。", "es": "Algún día quiero ver anime sin subtítulos." }
+      ]
+    },
+    {
+      "id": "s19", "title": "ふゆやすみ", "titleEs": "Las vacaciones de invierno", "level": 4,
+      "sentences": [
+        { "jp": "もうすぐ ふゆやすみです。", "es": "Pronto son las vacaciones de invierno." },
+        { "jp": "ことしは 山へ スキーに 行く つもりです。", "es": "Este año pienso ir a esquiar a la montaña." },
+        { "jp": "でも、スキーは 一回も した ことが ありません。", "es": "Pero no he esquiado nunca." },
+        { "jp": "ともだちが 「だいじょうぶ、おしえて あげる。」と 言いました。", "es": "Mi amigo me dijo: «Tranquilo, yo te enseño»." },
+        { "jp": "ゆきの 中で あたたかい おちゃを のむのが たのしみです。", "es": "Tengo ganas de tomar té caliente en la nieve." },
+        { "jp": "おしょうがつには かぞくと おもちを 食べます。", "es": "En Año Nuevo comeré mochi con mi familia." }
+      ]
+    },
+    {
+      "id": "s20", "title": "ゆめ", "titleEs": "Un sueño", "level": 4,
+      "sentences": [
+        { "jp": "ゆうべ、ふしぎな ゆめを 見ました。", "es": "Anoche tuve un sueño extraño." },
+        { "jp": "わたしは アニメの 中に いました。", "es": "Estaba dentro de un anime." },
+        { "jp": "みんな 日本語で はなして いましたが、ぜんぶ わかりました。", "es": "Todos hablaban en japonés, pero lo entendía todo." },
+        { "jp": "しゅじんこうが 「いっしょに たたかおう！」と 言いました。", "es": "El protagonista dijo: «¡Luchemos juntos!»." },
+        { "jp": "わたしは 「まかせて！」と こたえました。", "es": "Yo respondí: «¡Déjamelo a mí!»." },
+        { "jp": "おきた とき、すこし ざんねんでした。", "es": "Cuando me desperté, me dio un poco de pena." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#14161f"/>
+  <circle cx="256" cy="256" r="168" fill="#ff5d5d"/>
+  <text x="256" y="318" text-anchor="middle" font-family="Yu Gothic UI, Yu Gothic, Meiryo, Noto Sans JP, sans-serif" font-weight="700" font-size="190" fill="#ffffff">言</text>
+  <rect x="170" y="440" width="172" height="12" rx="6" fill="#ffb454"/>
+</svg>
