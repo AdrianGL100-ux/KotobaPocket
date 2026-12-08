@@ -17,11 +17,14 @@ import Reading from "./screens/Reading";
 import StoryView from "./screens/Story";
 import Progress from "./screens/Progress";
 import SettingsView from "./screens/Settings";
+import Album from "./screens/Album";
+import Drill from "./screens/Drill";
 
 const TABS: { id: Tab; ico: string; label: string }[] = [
   { id: "today", ico: "今", label: "Hoy" },
   { id: "scenes", ico: "映", label: "Escenas" },
   { id: "cards", ico: "札", label: "Tarjetas" },
+  { id: "album", ico: "帳", label: "Álbum" },
   { id: "reading", ico: "読", label: "Lectura" },
   { id: "progress", ico: "進", label: "Progreso" },
 ];
@@ -117,13 +120,15 @@ export default function App() {
   else if (overlay?.kind === "player") body = <Player id={overlay.id} onClose={close} />;
   else if (overlay?.kind === "story") body = <StoryView id={overlay.id} onClose={close} />;
   else if (overlay?.kind === "settings") body = <SettingsView onClose={close} />;
+  else if (overlay?.kind === "drill") body = <Drill refs={overlay.refs} title={overlay.title} onClose={close} />;
   else if (tab === "today") body = <Today nav={nav} />;
   else if (tab === "scenes") body = <Scenes nav={nav} />;
   else if (tab === "cards") body = <Cards nav={nav} />;
+  else if (tab === "album") body = <Album nav={nav} />;
   else if (tab === "reading") body = <Reading nav={nav} />;
   else body = <Progress />;
 
-  const fullscreen = overlay?.kind === "session" || overlay?.kind === "player" || overlay?.kind === "story";
+  const fullscreen = overlay?.kind === "session" || overlay?.kind === "drill" || overlay?.kind === "player" || overlay?.kind === "story";
 
   return (
     <div className="app">

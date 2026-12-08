@@ -76,9 +76,26 @@ export function parseAss(text: string): Cue[] {
   return cues;
 }
 
-/** Parses by content, merges duplicates (same text overlapping) and sorts. */
+/**
+ * Cleans closed-caption style Japanese subtitles (the usual ones on jimaku.cc):
+ * - inline readings after kanji: 西片(にしかた) -> 西片
+ * - speaker names and sound notes in full-width brackets: （高木）, （ドアの音）
+ * - lines that are only music marks: ♪〜
+ */
+export function cleanCaption(text: string): string {
+  return text
+    .replace(/([㐀-鿿々〆ヶ]+)[(（]([ぁ-ゖァ-ヺー]+)[)）]/g, "$1")
+    .replace(/（[^（）\n]*）|\([^()\n]*[぀-ヿ㐀-鿿][^()\n]*\)/g, "")
+    .split("\n")
+    .map((l) => l.replace(/[\s　]+/g, " ").trim())
+    .filter((l) => l && !/^[♪〜～~\s・…]+$/.test(l))
+    .join("\n");
+}
+
+/** Parses by content, cleans captions, merges duplicates (same text overlapping) and sorts. */
 export function parseSubtitles(text: string): Cue[] {
-  const cues = /\[events\]/i.test(text) ? parseAss(text) : parseSrt(text);
+  const raw = /\[events\]/i.test(text) ? parseAss(text) : parseSrt(text);
+  const cues = raw.map((c) => ({ ...c, text: cleanCaption(c.text) })).filter((c) => c.text);
   cues.sort((a, b) => a.start - b.start || a.end - b.end);
   const out: Cue[] = [];
   for (const c of cues) {

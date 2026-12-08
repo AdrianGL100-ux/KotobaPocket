@@ -89,7 +89,7 @@ export default function Progress() {
                   <div key={k.id} className={`kana-cell ${cell(k.id)}`}>{k.char}</div>
                 ))}
               </div>
-              <p className="muted small" style={{ marginBottom: 0 }}>Naranja: aprendiendo · Verde: consolidado.</p>
+              <p className="muted small" style={{ marginBottom: 0 }}>Borde de color: aprendiendo. Relleno: dominado. Toca el Álbum para verlos uno a uno.</p>
             </section>
           </>
         )}

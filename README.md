@@ -12,10 +12,14 @@ App para aprender japonés desde el móvil, pensada para usarla fuera de casa y 
   - Reproducción frase a frase: pausa al final de cada frase, repetir, bucle, velocidad a 0,75× o 0,5×.
   - **Escucha primero**: el subtítulo está oculto hasta que termina la frase.
   - Furigana en todas las palabras, solo en las que no sabes, o en ninguna.
+  - Los subtítulos para sordos de jimaku.cc se limpian solos: se quitan los nombres de quién habla, las lecturas entre paréntesis y las líneas de música.
   - Tocas una palabra y ves el diccionario JMdict, lo frecuente que es y si ya la sabes.
   - **＋ Tarjeta** guarda la frase, la traducción, una captura del fotograma y el audio de la frase.
   - **Shadowing**: suena la frase, grabas tu voz y luego oyes el original y tu versión.
   - **% de comprensión** de cada episodio y **palabras clave** (las desconocidas que más se repiten).
+- **Álbum**: todo el temario como un álbum de cromos. Incluye kana (en tabla, con hiragana y katakana separados en básicos, dakuten y combinados), palabras por tema, kanji, gramática, frases y las palabras guardadas de escenas.
+  - Cada elemento aparece como por aprender, aprendiendo o dominado. Se puede filtrar y buscar en japonés, romaji o español.
+  - Cada grupo tiene **Practicar**: es una práctica libre que no toca el calendario de repasos. Lo que aún no habías aprendido se enseña primero y al final puedes añadirlo a tus tarjetas.
 - **Lectura**: 20 historias graduadas en 4 niveles, con furigana, voz del móvil y traducción por frase. Tocas una palabra para guardarla. Te recomienda la historia que más entiendes sin que sea trivial (i+1).
 - **Progreso**: minutos de los últimos 14 días, tabla de hiragana y katakana, palabras, kanji y gramática.
 - **Apariencia** (Ajustes):

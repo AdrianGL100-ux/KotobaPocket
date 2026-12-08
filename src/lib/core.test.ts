@@ -143,3 +143,15 @@ describe("knowledge", () => {
     expect(lookup(idx, "ねこ", "ねこ", "")[0].senses).toBe("cat");
   });
 });
+
+describe("closed-caption cleanup", () => {
+  it("drops readings, speakers and music lines", async () => {
+    const { cleanCaption, parseSubtitles } = await import("./subtitles");
+    expect(cleanCaption("（西片(にしかた)）フッフッフ…")).toBe("フッフッフ…");
+    expect(cleanCaption("（サナエ）何 その顔\n（ミナ）うえ〜")).toBe("何 その顔\nうえ〜");
+    expect(cleanCaption("高木(たかぎ)さんが来た")).toBe("高木さんが来た");
+    expect(cleanCaption("♪〜")).toBe("");
+    const cues = parseSubtitles("1\n00:00:01,000 --> 00:00:02,000\n♪〜\n\n2\n00:00:03,000 --> 00:00:04,000\n（教師）よ〜し\n");
+    expect(cues.map((c) => c.text)).toEqual(["よ〜し"]);
+  });
+});
