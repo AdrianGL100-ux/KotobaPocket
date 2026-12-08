@@ -1,3 +1,6 @@
 {
-  "enabled": false
+  "enabled": true,
+  "salt": "1h4Ga4mudGFKehSRpjN+Mg==",
+  "iterations": 310000,
+  "hash": "bg899vSUqJf6/NHFKsoOJRMrSsuaMQ7bEKWCVfI65u8="
 }
