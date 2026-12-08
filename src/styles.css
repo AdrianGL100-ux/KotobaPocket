@@ -465,3 +465,9 @@ input[type="range"] { accent-color: var(--accent); }
 .seg { display: flex; gap: 6px; flex-wrap: wrap; }
 .seg .chip { font-size: 14px; padding: 6px 14px; }
 .hanko-edit { display: flex; gap: 14px; align-items: center; }
+
+/* ---------- password gate ---------- */
+.gate { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 24px; max-width: 360px; margin: 0 auto; width: 100%; }
+.gate h1 { font-size: 28px; margin: 14px 0 0; }
+.gate form { width: 100%; margin-top: 8px; }
+.gate .field { text-align: center; font-size: 18px; }

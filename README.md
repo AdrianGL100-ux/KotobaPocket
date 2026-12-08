@@ -39,6 +39,17 @@ Guarda el código como una contraseña: quien lo tenga puede leer y escribir tu 
 
 Se sincroniza al abrir la app, cada 5 minutos, al volver a tener conexión y al salir de la app. Cada tarjeta, palabra y día guarda su propia fecha de cambio, así que dos dispositivos estudiando sin conexión no se pisan.
 
+## Contraseña de la web
+
+La web es pública. Para que quien abra el enlace no pueda usarla, ponle contraseña:
+
+```bash
+npm run password            # pide la contraseña nueva (no se ve al escribir)
+git add src/gate.json && git commit -m "fix: contraseña" && git push
+```
+
+En cada dispositivo se pide una sola vez. Si la cambias, se vuelve a pedir en todos. `npm run password -- --off` la quita. En el repositorio solo queda una huella PBKDF2, nunca la contraseña. Frena a curiosos, pero no es seguridad fuerte: tus datos no están en la web, sino en tu móvil y en tu Supabase con tu clave.
+
 ## Añadir palabras
 
 El temario sale del entrenador de Opus OS. Después de añadir palabras allí:

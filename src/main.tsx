@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { registerSW } from "virtual:pwa-register";
 import App from "./App";
 import { StudyProvider } from "./data";
+import Gate from "./components/Gate";
 import "@fontsource/zen-maru-gothic/latin-500.css";
 import "@fontsource/zen-maru-gothic/latin-700.css";
 import "@fontsource/zen-maru-gothic/latin-900.css";
@@ -13,8 +14,10 @@ registerSW({ immediate: true });
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <StudyProvider>
-      <App />
-    </StudyProvider>
+    <Gate>
+      <StudyProvider>
+        <App />
+      </StudyProvider>
+    </Gate>
   </StrictMode>,
 );

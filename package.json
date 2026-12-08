@@ -9,6 +9,7 @@
     "test": "vitest run",
     "content": "node scripts/build-content.mjs",
     "dict": "node scripts/build-dict.mjs vendor-data/JMdict_e.gz public/data/dict.json",
+    "password": "node scripts/set-password.mjs",
     "prepare": "node scripts/prepare-public.mjs"
   },
   "license": "ISC",
